@@ -1,0 +1,26 @@
+dataset: neuralchemy/Prompt-injection-dataset
+mmbert: jhu-clsp/mmBERT-small
+horizon: Horizon-Labs/prompt-injection-guard-small
+protectai: protectai/deberta-v3-base-prompt-injection-v2
+aya: CohereLabs/aya_dataset
+translator: Helsinki-NLP/opus-mt-tc-big-en-tr
+# Hugging Face commits. The dataset commit belongs to its Parquet export.
+revisions:
+  dataset: 977e5b79bfaa2e7d3a0ca24320e22dd981ea5297
+  mmbert: abc32620dd4f6ab06f5fbe905dc25f310618e09f
+  horizon: e06f9626dc214338093993e1ac7a6bc687b1a555
+  protectai: 90c9989b1a342275dd0d1a95aad283c04e075671
+  aya: f9ea04583f02a8f86404ff6c58bf75fe637df8a2
+  translator: e539fc16a8a1a0ea5950eb339b595bfcce990e90
+max_length: 256
+batch_size: 2 # CPU evaluation
+train_batch_size: 8
+accumulation: 2
+epochs: 2
+learning_rate: 0.00002
+seed: 42
+# Extra training and validation rows, see augment.py
+everyday_per_language: 1500
+translated_per_label: 1000
+validation_everyday_per_language: 250
+validation_translated_per_label: 200
